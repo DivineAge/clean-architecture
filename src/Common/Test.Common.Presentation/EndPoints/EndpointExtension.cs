@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Test.Common.Presentation.Endpoint;
+using Test.Common.Presentation.Endpoints;
 
-namespace Test.Common.Presentation.EndpointExtension;
+namespace Test.Common.Presentation.Endpoints;
 
 public static class EndPointExtension
 {

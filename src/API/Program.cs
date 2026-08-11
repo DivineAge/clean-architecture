@@ -3,7 +3,7 @@ using Test.Common.Domain;
 using Test.Common.Infrastructure;
 using Test.Common.Presentation;
 using Test.Common.Application;
-using Test.Common.Presentation.EndpointExtension;
+using Test.Common.Presentation.Endpoints;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
