@@ -3,11 +3,12 @@ using Test.Common.Domain;
 using Test.Common.Infrastructure;
 using Test.Common.Presentation;
 using Test.Common.Application;
+using Test.Common.Presentation.EndpointExtension;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 
-builder.Services.AddOpenApi();
+
 
 WebApplication app = builder.Build();
 
@@ -18,6 +19,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
+
+app.UseAuthentication();
+
+app.MapEndpoints();
 
 app.Run();
 
