@@ -5,14 +5,14 @@ public abstract class DomainEvent : IDomainEvent
     protected DomainEvent()
     {
         Id = Guid.NewGuid();
-        OccurredOn = DateTime.UtcNow;
+        OccurredOnUtc = DateTime.UtcNow;
     }
     protected DomainEvent(Guid id, DateTime occurredOn)
     {
         Id = id;
-        OccurredOn = occurredOn;
+        OccurredOnUtc = occurredOn;
     }
 
     public Guid Id { get; init; }
-    public DateTime OccurredOn { get; init; }
+    public DateTime OccurredOnUtc { get; init; }
 }
