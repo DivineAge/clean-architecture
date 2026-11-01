@@ -1,19 +1,16 @@
-version: '3.9'
-
 services:
   Test.api:
-    image: ${DOCKER_REGISTRY-}eventlyapi
-    container_name: Evently.Api
+    image: ${DOCKER_REGISTRY-}CleanArchitecture.Api
+    container_name: CleanArchitecture.Api
     build:
       context: .
-      dockerfile: src/API/Evently.Api/Dockerfile
+      dockerfile: src/API/Dockerfile
     ports:
       - 5000:8080
       - 5001:8081
-
   Test.database:
     image: postgres:latest
-    container_name: Evently.Database
+    container_name: Test.Database
     environment:
       - POSTGRES_DB=Test
       - POSTGRES_USER=postgres
@@ -25,7 +22,7 @@ services:
 
   Test.seq:
     image: datalust/seq:latest
-    container_name: Evently.Seq
+    container_name: Test.Seq
     environment:
       - ACCEPT_EULA=Y
     ports:
@@ -34,7 +31,7 @@ services:
 
   Test.redis:
     image: redis:latest
-    container_name: Evently.Redis
+    container_name: Test.Redis
     restart: always
     ports:
       - 6379:6379

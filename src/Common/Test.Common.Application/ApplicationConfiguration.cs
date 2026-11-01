@@ -1,5 +1,3 @@
-
-
 using System.Reflection;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,6 +11,7 @@ public static class ApplicationConfiguration
         services.AddMediatR(config =>
         {
             config.RegisterServicesFromAssemblies(assemblies);
+            config.AddBehavior(typeof(ValidationPipelineBehavior<,>));
 
 
         });
