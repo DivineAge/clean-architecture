@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Test.Common.Infrastructure.Outbox;
 
-public sealed class OutboxMessageConsumerConfig : IEntityTypeConfiguration<OutboxMessageConsumer>
+public sealed class OutboxMessageConsumerConfiguration : IEntityTypeConfiguration<OutboxMessageConsumer>
 {
     public void Configure(EntityTypeBuilder<OutboxMessageConsumer> builder)
     {
