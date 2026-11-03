@@ -15,6 +15,7 @@ using Test.Common.Application.Messaging;
 using Quartz;
 using Test.Modules.Users.Infrastructure.Outbox;
 using Test.Modules.Users.Infrastructure.Inbox;
+using Test.Common.Application.EventBus;
 
 namespace Test.Modules.Users.Infrastructure;
 
@@ -25,7 +26,8 @@ public static class UsersModule
     {
         services.AddDomainEventHandlers();
 
-        // services.AddIntegrationEventHandlers();
+        services.AddIntegrationEventHandlers();
+        services.AddDomainEventHandlers();
 
 
         services.AddInfrastructure(configuration);
@@ -76,6 +78,28 @@ public static class UsersModule
 
             // services.Decorate(domainEventHandler, closedIdempotentHandler);
 
+        }
+    }
+    private static void AddIntegrationEventHandlers(this IServiceCollection services)
+    {
+        Type[] integrationEventHandlers = Presentation.AssemblyReference.Assembly
+            .GetTypes()
+            .Where(t => t.IsAssignableTo(typeof(IIntegrationEventHandler)))
+            .ToArray();
+
+        foreach (Type integrationEventHandler in integrationEventHandlers)
+        {
+            services.TryAddScoped(integrationEventHandler);
+
+            Type integrationEvent = integrationEventHandler
+                .GetInterfaces()
+                .Single(i => i.IsGenericType)
+                .GetGenericArguments()
+                .Single();
+
+            Type closedIdempotentHandler = typeof(IdempotentIntegrationEventHandler<>).MakeGenericType(integrationEvent);
+
+            // services.Decorate(integrationEventHandler, closedIdempotentHandler);
         }
     }
     private static void AddOutboxConfiguration(this IServiceCollection services, IConfiguration configuration)
