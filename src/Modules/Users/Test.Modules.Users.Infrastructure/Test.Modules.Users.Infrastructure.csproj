@@ -12,6 +12,7 @@
     <ProjectReference Include="..\..\..\Common\Test.Common.Infrastructure\Test.Common.Infrastructure.csproj" />
     <ProjectReference Include="..\..\..\Common\Test.Common.Presentation\Test.Common.Presentation.csproj" />
     <ProjectReference Include="..\Test.Modules.Users.Application\Test.Modules.Users.Application.csproj" />
+    <ProjectReference Include="..\Test.Modules.Users.Presentation\Test.Modules.Users.Presentation.csproj" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
 
   </ItemGroup>

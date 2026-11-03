@@ -24,6 +24,7 @@ public static class UsersModule
     public static IServiceCollection AddUsersModule(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDomainEventHandlers();
+
         // services.AddIntegrationEventHandlers();
 
 
