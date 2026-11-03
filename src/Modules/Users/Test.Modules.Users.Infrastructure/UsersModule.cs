@@ -14,6 +14,7 @@ using Test.Common.Infrastructure;
 using Test.Common.Application.Messaging;
 using Quartz;
 using Test.Modules.Users.Infrastructure.Outbox;
+using Test.Modules.Users.Infrastructure.Inbox;
 
 namespace Test.Modules.Users.Infrastructure;
 
@@ -23,8 +24,8 @@ public static class UsersModule
     public static IServiceCollection AddUsersModule(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddDomainEventHandlers();
-        services.AddIntegrationEventHandlers();
-        services.AddQuartz(configuration);
+        // services.AddIntegrationEventHandlers();
+
 
         services.AddInfrastructure(configuration);
 
@@ -39,18 +40,16 @@ public static class UsersModule
             configuration.GetConnectionString("Database"),
             npgsqlOptions => npgsqlOptions
                 .MigrationsHistoryTable(HistoryRepository.DefaultTableName, Schemas.Users))
-        .AddInterceptors(sp.GetRequiredService<InsertOutboxMessagesInterceptor>())
-        .UseSnakeCaseNamingConvention());
+        .AddInterceptors(sp.GetRequiredService<InsertOutboxMessagesInterceptor>()));
+        // .UseSnakeCaseNamingConvention())
+        ;
 
         services.AddScoped<IUserRepository, UserRespository>();
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<UsersDbContext>());
-        services.Configure<OutboxOptions>(configuration.GetSection("Users:Outbox"));
 
-        services.AddQuartz(configuration);
+        services.AddOutboxConfiguration(configuration);
 
-        // services.Configure<InboxOptions>(configuration.GetSection("Users:Inbox"));
-
-        // services.ConfigureOptions<ConfigureProcessInboxJob>();
+        services.AddInboxConfiguration(configuration);
 
 
         return services;
@@ -74,11 +73,11 @@ public static class UsersModule
 
             Type closedIdempotentHandler = typeof(IdempotentDomainEventHandler<>).MakeGenericType(domainEvent);
 
-            services.Decorate(domainEventHandler, closedIdempotentHandler);
+            // services.Decorate(domainEventHandler, closedIdempotentHandler);
 
         }
     }
-    private static void AddQuartzSetup(this IServiceCollection services, IConfiguration configuration)
+    private static void AddOutboxConfiguration(this IServiceCollection services, IConfiguration configuration)
     {
         services.Configure<OutboxOptions>(configuration.GetSection("Users:Outbox"));
         int intervalInSeconds = configuration.GetValue<int>("Users:Outbox:IntervalInSeconds");
@@ -88,6 +87,24 @@ public static class UsersModule
             var jobKey = new JobKey(typeof(ProcessOutboxJob).FullName!);
 
             q.AddJob<ProcessOutboxJob>(j => j.WithIdentity(jobKey));
+
+            q.AddTrigger(t => t
+                .ForJob(jobKey)
+                .WithSimpleSchedule(s => s
+                    .WithInterval(TimeSpan.FromSeconds(intervalInSeconds))
+                    .RepeatForever()));
+        });
+    }
+    private static void AddInboxConfiguration(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.Configure<InboxOptions>(configuration.GetSection("Users:Inbox"));
+        int intervalInSeconds = configuration.GetValue<int>("Users:Inbox:IntervalInSeconds");
+
+        services.AddQuartz(q =>
+        {
+            var jobKey = new JobKey(typeof(ProcessInboxJob).FullName!);
+
+            q.AddJob<ProcessInboxJob>(j => j.WithIdentity(jobKey));
 
             q.AddTrigger(t => t
                 .ForJob(jobKey)
