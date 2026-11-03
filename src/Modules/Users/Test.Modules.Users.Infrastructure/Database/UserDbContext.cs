@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
-using Modules.Users.Test.Modules.Users.Domain;
+using Test.Modules.Users.Infrastructure.Users;
 using Test.Common.Infrastructure.Outbox;
 using Test.Common.Infrastructure.Inbox;
 using Test.Modules.Users.Application.Abstractions.Data;
+using Modules.Users.Test.Modules.Users.Domain;
 
 namespace Test.Modules.Users.Infrastructure.Database;
 

@@ -8,8 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Test.Common.Application\Test.Common.Application.csproj" />
     <ProjectReference Include="..\..\..\Common\Test.Common.Infrastructure\Test.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Common\Test.Common.Presentation\Test.Common.Presentation.csproj" />
     <ProjectReference Include="..\Test.Modules.Users.Application\Test.Modules.Users.Application.csproj" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
+
   </ItemGroup>
 
 </Project>
