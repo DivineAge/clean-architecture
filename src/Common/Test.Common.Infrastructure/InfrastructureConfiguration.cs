@@ -23,7 +23,8 @@ public static class InfrastructureConfiguration
         this IServiceCollection services,
         Action<IRegistrationConfigurator>[] moduleConfigureConsumers,
         string databaseConnectionString,
-        string redisConnectionString)
+        string redisConnectionString,
+        string kafkaBootstrapServers)
     {
 
         services.TryAddSingleton<IDateTimeProvider, DateTimeProvider>();
@@ -60,15 +61,30 @@ public static class InfrastructureConfiguration
 
             configure.SetKebabCaseEndpointNameFormatter();
 
-            // configure.UsingRabbitMq((context, cfg) =>
-            // {
-            //     cfg.ConfigureEndpoints(context);
-            // });
+            //   configure.UsingRabbitMq((context, cfg) =>
+            //     {
+            //         cfg.Host(new Uri(rabbitMqSettings.Host), h =>
+            //         {
+            //             h.Username(rabbitMqSettings.Username);
+            //             h.Password(rabbitMqSettings.Password);
+            //         });
+
+            //         cfg.ConfigureEndpoints(context);
+            //     });
+
+            configure.AddRider(rider =>
+            {
+                rider.UsingKafka((context, kafka) =>
+                {
+                    kafka.Host(kafkaBootstrapServers);
+                });
+            });
 
             configure.UsingInMemory((context, cfg) =>
             {
                 cfg.ConfigureEndpoints(context);
             });
+
 
         });
         return services;

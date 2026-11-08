@@ -27,8 +27,9 @@ builder.Services.AddApplication(moduleApplicationAssemblies);
 
 string databaseConnectionString = builder.Configuration.GetConnectionString("Database") ?? throw new InvalidOperationException("Database connection string is not configured.");
 string redisConnectionString = builder.Configuration.GetConnectionString("Cache") ?? throw new InvalidOperationException("Redis connection string is not configured.");
+string kafkaBootstrapServers = builder.Configuration["Kafka:BootstrapServers"] ?? throw new InvalidOperationException("Kafka bootstrap servers are not configured.");
 
-builder.Services.AddInfrastructure([], databaseConnectionString, redisConnectionString);
+builder.Services.AddInfrastructure([], databaseConnectionString, redisConnectionString, kafkaBootstrapServers);
 
 
 builder.Services.AddHealthChecks()
