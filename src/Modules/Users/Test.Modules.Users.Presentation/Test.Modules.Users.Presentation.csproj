@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Test.Common.Presentation\Test.Common.Presentation.csproj" />
+  </ItemGroup>
+
 </Project>
