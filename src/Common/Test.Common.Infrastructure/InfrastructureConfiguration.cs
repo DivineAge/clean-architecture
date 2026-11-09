@@ -24,7 +24,7 @@ public static class InfrastructureConfiguration
         Action<IRegistrationConfigurator>[] moduleConfigureConsumers,
         string databaseConnectionString,
         string redisConnectionString,
-        string kafkaBootstrapServers)
+        string kafkaBootstrapServers = "0")
     {
 
         services.TryAddSingleton<IDateTimeProvider, DateTimeProvider>();
@@ -72,13 +72,16 @@ public static class InfrastructureConfiguration
             //         cfg.ConfigureEndpoints(context);
             //     });
 
-            configure.AddRider(rider =>
-            {
-                rider.UsingKafka((context, kafka) =>
-                {
-                    kafka.Host(kafkaBootstrapServers);
-                });
-            });
+
+
+            // configure.AddRider(rider =>
+            // {
+            //     rider.UsingKafka((context, k) =>
+            //     {
+            //         k.Host(kafkaBootstrapServers);
+            //     });
+            // });
+
 
             configure.UsingInMemory((context, cfg) =>
             {
